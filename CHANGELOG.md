@@ -1,5 +1,12 @@
 # create-vue-template
 
+## 0.2.2
+
+### Patch Changes
+
+- [`30fadc8`](https://github.com/ShionTerunaga/vue-template-cli/commit/30fadc81858413b51583e5bfa8cecb8037a409a5)
+  Thanks [@ShionTerunaga](https://github.com/ShionTerunaga)! - upgrade
+
 ## 0.2.1
 
 ### Patch Changes
