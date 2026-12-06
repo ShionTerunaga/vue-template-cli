@@ -22,6 +22,7 @@
     },
     "dependencies": {
         "@nuxt/image": "2.0.0",
+        "csstype": "3.2.3",
         "jsdom": "^27.4.0",
         "nuxt": "4.6.2",
         "simple-git": "^4.0.2",
@@ -33,11 +34,17 @@
         "vue-router": "^5.4.0"
     },
     "devDependencies": {
-        "@storybook/vue3-vite": "10.3.5",
+        "@storybook/vue3-vite": "11.0.2",
+        "@types/node": "26.5.1",
         "@vitejs/plugin-vue": "^6.0.2",
         "cross-env": "^10.1.0",
         "oxfmt": "^0.53.0",
         "oxlint": "~1.29.0",
-        "storybook": "10.6.2"
+        "storybook": "11.0.2",
+        "typescript": "~6.0.3",
+        "vue-tsc": "^3.3.14"
+    },
+    "engines": {
+        "node": ">=22.12.0"
     }
 }

@@ -1,12 +1,12 @@
 import { fileURLToPath } from "node:url";
-import type { StorybookConfig } from "@storybook/vue3-vite";
+import { defineMain } from "@storybook/vue3-vite/node";
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import vue from "@vitejs/plugin-vue";
 import { mergeConfig } from "vite";
 
 const appDir = fileURLToPath(new URL("../app", import.meta.url));
 
-const config: StorybookConfig = {
+export default defineMain({
     stories: ["../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
     addons: [],
     framework: {
@@ -23,6 +23,4 @@ const config: StorybookConfig = {
             },
             plugins: [vue(), vanillaExtractPlugin()]
         })
-};
-
-export default config;
+});

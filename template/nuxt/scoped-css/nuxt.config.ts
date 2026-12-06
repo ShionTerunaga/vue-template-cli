@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 const isStorybookEnabled = process.env.NUXT_STORYBOOK_ENABLED === "true";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -8,6 +10,22 @@ export default {
     },
     storybook: {
         enabled: isStorybookEnabled
+    },
+    typescript: {
+        appTsConfig: {
+            include: ["../stories/**/*"]
+        }
+    },
+    vite: {
+        ssr: {
+            // Nuxt imports unctx by package name and by absolute path.
+            noExternal: ["unctx"]
+        },
+        resolve: {
+            alias: {
+                "@": fileURLToPath(new URL("./app", import.meta.url))
+            }
+        }
     },
 
     runtimeConfig: {

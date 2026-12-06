@@ -1,4 +1,7 @@
-const preview = {
+import { definePreview } from "@storybook/vue3-vite";
+
+export default definePreview({
+  addons: [],
   parameters: {
     controls: {
       matchers: {
@@ -7,6 +10,4 @@ const preview = {
       },
     },
   },
-};
-
-export default preview;
+});

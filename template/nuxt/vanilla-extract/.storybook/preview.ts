@@ -1,4 +1,4 @@
-import { setup } from "@storybook/vue3-vite";
+import { definePreview, setup } from "@storybook/vue3-vite";
 import { defineComponent, h } from "vue";
 
 setup((app) => {
@@ -27,7 +27,8 @@ setup((app) => {
     );
 });
 
-const preview = {
+export default definePreview({
+    addons: [],
     parameters: {
         controls: {
             matchers: {
@@ -36,6 +37,4 @@ const preview = {
             }
         }
     }
-};
-
-export default preview;
+});

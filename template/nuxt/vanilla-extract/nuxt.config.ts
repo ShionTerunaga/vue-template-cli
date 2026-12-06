@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 
 const isStorybookEnabled = process.env.NUXT_STORYBOOK_ENABLED === "true";
@@ -11,8 +12,22 @@ export default {
     storybook: {
         enabled: isStorybookEnabled
     },
+    typescript: {
+        appTsConfig: {
+            include: ["../stories/**/*"]
+        }
+    },
     vite: {
-        plugins: [vanillaExtractPlugin()]
+        plugins: [vanillaExtractPlugin()],
+        ssr: {
+            // Nuxt imports unctx by package name and by absolute path.
+            noExternal: ["unctx"]
+        },
+        resolve: {
+            alias: {
+                "@": fileURLToPath(new URL("./app", import.meta.url))
+            }
+        }
     },
 
     runtimeConfig: {

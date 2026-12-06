@@ -1,6 +1,7 @@
-import Card from "../../../app/components/layout/card/card.vue";
+import preview from "../../../.storybook/preview";
+import Card from "@/components/layout/card/card.vue";
 
-export default {
+const meta = preview.meta({
     title: "Components/Layout/Card",
     component: Card,
     args: {
@@ -11,6 +12,6 @@ export default {
         srcWidth: 240,
         srcHeight: 240
     }
-};
+});
 
-export const Default = {};
+export const Default = meta.story({});

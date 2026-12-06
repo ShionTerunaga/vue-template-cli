@@ -1,8 +1,8 @@
-import type { StorybookConfig } from "@storybook/vue3-vite";
+import { defineMain } from "@storybook/vue3-vite/node";
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import { mergeConfig } from "vite";
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: [],
   framework: {
@@ -13,6 +13,4 @@ const config: StorybookConfig = {
     mergeConfig(config, {
       plugins: [vanillaExtractPlugin()],
     }),
-};
-
-export default config;
+});
