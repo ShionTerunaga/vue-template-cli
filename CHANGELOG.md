@@ -1,5 +1,12 @@
 # create-vue-template
 
+## 0.2.1
+
+### Patch Changes
+
+- [`0721ecd`](https://github.com/ShionTerunaga/vue-template-cli/commit/0721ecd1efa7e2800485bbd6e476942eef42b791)
+  Thanks [@ShionTerunaga](https://github.com/ShionTerunaga)! - upgrade storybook
+
 ## 0.2.0
 
 ### Minor Changes
