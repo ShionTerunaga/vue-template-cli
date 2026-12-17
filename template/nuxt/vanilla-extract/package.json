@@ -21,7 +21,7 @@
         "test:unit": "vitest run"
     },
     "dependencies": {
-        "@nuxt/image": "2.0.0",
+        "@nuxt/image": "2.2.1",
         "@vanilla-extract/css": "^1.18.0",
         "@vanilla-extract/vite-plugin": "^5.1.4",
         "csstype": "^3.2.3",
@@ -30,7 +30,7 @@
         "simple-git": "^4.0.2",
         "ts-utility-kit": "2.1.1",
         "valibot": "^1.5.0",
-        "vite": "^8.3.5",
+        "vite": "^8.3.7",
         "vitest": "^5.0.5",
         "vue": "^3.5.44",
         "vue-router": "^5.4.0"
@@ -45,7 +45,19 @@
         "typescript": "~6.0.3",
         "vue-tsc": "^3.3.14"
     },
+    "overrides": {
+        "css-what@>=6.0.0 <8.1.0": "8.1.0",
+        "minimatch@>=7.0.0 <11.0.8": "11.0.13",
+        "tar@>=7.0.0 <8.0.2": "8.1.9"
+    },
     "engines": {
         "node": ">=22.12.0"
+    },
+    "pnpm": {
+        "overrides": {
+            "minimatch@>=7.0.0 <11.0.8": "11.0.13",
+            "tar@>=7.0.0 <8.0.2": "8.1.9",
+            "css-what@>=6.0.0 <8.1.0": "8.1.0"
+        }
     }
 }
