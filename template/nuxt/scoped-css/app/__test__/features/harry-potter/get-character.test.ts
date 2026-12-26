@@ -1,3 +1,4 @@
+import { fetcherErrors, httpErrors } from "@/shared/error/catalog";
 import { describe, it, expect, vi, beforeEach, assert } from "vitest";
 import { isErr, isOk } from "ts-utility-kit/result";
 import { createNone, createSome, isSome } from "ts-utility-kit/option";
@@ -49,8 +50,7 @@ describe("getCharacter", () => {
 
         assert(isErr(result));
 
-        expect(result.err.status).toBe(4040);
-        expect(result.err.message).toBe("APIのURLが設定されていません");
+        expect(result.err).toEqual(fetcherErrors.missingUrl);
     });
 
     it("レスポンスがerrorの場合", async () => {
@@ -70,8 +70,7 @@ describe("getCharacter", () => {
 
         assert(isErr(result));
 
-        expect(result.err.status).toBe(5001);
-        expect(result.err.message).toBe("サーバーエラーです");
+        expect(result.err).toEqual(httpErrors[500]);
     });
 
     it("レスポンスがerrorでstatusコードが設定していないものが来た場合", async () => {
@@ -91,8 +90,7 @@ describe("getCharacter", () => {
 
         assert(isErr(result));
 
-        expect(result.err.status).toBe(9999);
-        expect(result.err.message).toBe("不明なエラーが発生しました");
+        expect(result.err).toEqual(fetcherErrors.unknown);
     });
 
     it("スキームが合わない場合", async () => {
@@ -109,8 +107,7 @@ describe("getCharacter", () => {
 
         assert(isErr(result));
 
-        expect(result.err.status).toBe(5000);
-        expect(result.err.message).toBe("スキームエラーが発生しました");
+        expect(result.err).toEqual(fetcherErrors.invalidSchema);
     });
 
     it("should return parsed characters when valid data is provided", async () => {
