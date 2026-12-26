@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { ja } from "~/shared/lang/ja";
+</script>
+
 <template>
     <main class="page-root">
         <section class="container">
@@ -23,10 +27,6 @@
         </section>
     </main>
 </template>
-
-<script setup lang="ts">
-import { ja } from "~/shared/lang/ja";
-</script>
 
 <style scoped>
 :global(*) {

@@ -7,6 +7,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ignoredDirectoryNames = new Set([
     ".next",
     ".nitro",
+    ".nuxt",
+    ".output",
     ".tanstack",
     ".turbo",
     ".vercel",

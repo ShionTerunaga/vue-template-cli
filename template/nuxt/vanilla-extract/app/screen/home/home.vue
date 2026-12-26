@@ -1,3 +1,8 @@
+<script setup lang="ts">
+import { ja } from "~/shared/lang/ja";
+import homeStyle from "./home.css";
+</script>
+
 <template>
     <main :class="homeStyle.pageRoot">
         <section :class="homeStyle.container">
@@ -31,8 +36,3 @@
         </section>
     </main>
 </template>
-
-<script setup lang="ts">
-import { ja } from "~/shared/lang/ja";
-import homeStyle from "./home.css";
-</script>

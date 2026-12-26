@@ -20,9 +20,9 @@ const { pokemon, isLoading, error } = useGetPokemon();
         :title="item.name"
         :src="item.image"
         :alt="item.name"
-        :boxHeight="250"
-        :srcWidth="150"
-        :srcHeight="150"
+        :box-height="250"
+        :src-width="150"
+        :src-height="150"
       />
     </div>
   </main>

@@ -22,9 +22,9 @@ const { isLoading, characters, error } = useGetCharacters();
         :title="character.name"
         :src="character.image"
         :alt="character.name"
-        :boxHeight="300"
-        :srcWidth="150"
-        :srcHeight="200"
+        :box-height="300"
+        :src-width="150"
+        :src-height="200"
       />
     </div>
   </main>

@@ -18,12 +18,13 @@ export async function nameCommand(
         return createOk(optionName.value.trim());
     }
 
+    const defaultName = "my-project";
     const response = await checkPromiseReturn({
         fn: async () =>
             await text({
                 message: "What is your project named?",
-                defaultValue: "my-project",
-                validate: (name: string): string | undefined => {
+                defaultValue: defaultName,
+                validate: (name = defaultName): string | undefined => {
                     const validation = validateNpmName(name);
 
                     if (validation.valid) {

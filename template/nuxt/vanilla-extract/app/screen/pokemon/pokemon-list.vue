@@ -5,7 +5,7 @@ import type { FetcherError } from "~/shared/error/fetcher";
 import { isNone, isSome, type Option } from "ts-utility-kit/option";
 import pokemonStyle from "./pokemon.css";
 
-defineProps<{
+const { title, pokemon, isLoading, error } = defineProps<{
     title: string;
     pokemon: Option<Array<PokemonView>>;
     isLoading: boolean;
@@ -29,9 +29,9 @@ defineProps<{
                 :title="item.name"
                 :src="item.image"
                 :alt="item.name"
-                :boxHeight="250"
-                :srcWidth="150"
-                :srcHeight="150"
+                :box-height="250"
+                :src-width="150"
+                :src-height="150"
             />
         </div>
     </main>
