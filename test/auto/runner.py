@@ -90,7 +90,11 @@ def run_actions(actions, cmd_noninteractive, workdir):
             print(f"[PTY SAMPLE] Installing dependencies in {project_dir}")
             subprocess.run(NPM_LOCAL + ["install"], cwd=project_dir, check=True)
             subprocess.run(NPM_LOCAL + ["test"], cwd=project_dir, check=True)
-            subprocess.run(NPM_LOCAL + ["run","build"], cwd=project_dir, check=True)
+            subprocess.run(NPM_LOCAL + ["run", "build"], cwd=project_dir, check=True)
+            print(f"[PTY SAMPLE] Building Storybook in {project_dir}", flush=True)
+            subprocess.run(
+                NPM_LOCAL + ["run", "build-storybook"], cwd=project_dir, check=True
+            )
         except Exception:
             try:
                 child.close()

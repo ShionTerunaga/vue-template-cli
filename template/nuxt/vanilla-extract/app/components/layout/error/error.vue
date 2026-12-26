@@ -1,9 +1,9 @@
 <script setup lang="ts">
-const props = defineProps<{
+const { errorMessage } = defineProps<{
     errorMessage: string;
 }>();
 </script>
 
 <template>
-    <p>Error:{{ props.errorMessage }}</p>
+    <p>Error:{{ errorMessage }}</p>
 </template>

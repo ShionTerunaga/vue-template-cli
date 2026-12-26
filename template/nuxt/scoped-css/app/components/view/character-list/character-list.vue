@@ -5,7 +5,7 @@ import type { FetcherError } from "~/shared/error/fetcher";
 import { Error } from "~/components/layout";
 import { Card } from "~/components/layout";
 
-const props = defineProps<{
+const { characterList, isLoading, error, title } = defineProps<{
     characterList: Option<Array<APIView>>;
     isLoading: boolean;
     error: Option<FetcherError>;
@@ -15,27 +15,24 @@ const props = defineProps<{
 
 <template>
     <main>
-        <h1 class="title">{{ props.title }}</h1>
+        <h1 class="title">{{ title }}</h1>
 
+        <Error v-if="isSome(error)" :error-message="error.value.message" />
+        <p v-else-if="isLoading">loading...</p>
         <Error
-            v-if="isSome(props.error)"
-            :errorMessage="props.error.value.message"
-        />
-        <p v-else-if="props.isLoading">loading...</p>
-        <Error
-            v-else-if="isNone(props.characterList)"
+            v-else-if="isNone(characterList)"
             error-message="データがありません"
         />
         <div v-else class="grid-box">
             <Card
-                v-for="character in props.characterList.value"
+                v-for="character in characterList.value"
                 :key="character.id"
                 :title="character.name"
                 :src="character.image"
                 :alt="character.name"
-                :boxHeight="300"
-                :srcWidth="150"
-                :srcHeight="200"
+                :box-height="300"
+                :src-width="150"
+                :src-height="200"
             />
         </div>
     </main>

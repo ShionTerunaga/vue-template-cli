@@ -78,9 +78,10 @@ Check out the
 [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for
 more information.
 
-## Linting and Formatting
+## Type checking, linting and formatting with Vize
 
 ```bash
+pnpm typecheck
 pnpm lint
 pnpm lint:check
 pnpm format
