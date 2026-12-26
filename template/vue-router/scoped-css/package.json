@@ -16,8 +16,8 @@
         "typecheck": "vize check",
         "lint": "vize lint --fix",
         "lint:check": "vize lint",
-        "format": "vize fmt --write",
-        "format:check": "vize fmt --check",
+        "format": "vize fmt --tab-width 4 --print-width 80 --trailing-comma none --write",
+        "format:check": "vize fmt --tab-width 4 --print-width 80 --trailing-comma none --check",
         "check": "npm run lint:check && npm run format:check"
     },
     "dependencies": {

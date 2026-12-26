@@ -12,11 +12,8 @@ import {
     isErr,
     type Result
 } from "ts-utility-kit/result";
-import { createHttpScheme } from "@/shared/error/http";
-import {
-    createFetcherError,
-    type FetcherError
-} from "@/shared/error/fetcher/fetcher-error";
+import { fetcherErrors } from "@/shared/error/catalog";
+import { resolveHttpError, type FetcherError } from "@/shared/error/fetcher";
 
 export async function fetcher<T extends v.GenericSchema>({
     url,
@@ -27,22 +24,8 @@ export async function fetcher<T extends v.GenericSchema>({
     scheme: T;
     cache?: RequestCache;
 }): Promise<Result<Option<v.InferOutput<T>>, FetcherError>> {
-    const { notFound, forbidden, badRequest, internalServerError } =
-        createHttpScheme.httpErrorStatusResponse;
-
-    const {
-        returnNotSetApiUrl,
-        returnNotFoundAPIUrl,
-        returnNoPermission,
-        returnBadRequest,
-        returnSchemeError,
-        returnUnknownError,
-        returnFetchFunctionError,
-        returnInternalServerError
-    } = createFetcherError;
-
     if (isNone(url)) {
-        return createErr(returnNotSetApiUrl);
+        return createErr(fetcherErrors.missingUrl);
     }
 
     const res = await checkPromiseReturn({
@@ -50,7 +33,7 @@ export async function fetcher<T extends v.GenericSchema>({
         err: (e) => {
             console.error(e);
 
-            return createErr(returnFetchFunctionError);
+            return createErr(fetcherErrors.fetchFailed);
         }
     });
 
@@ -59,20 +42,7 @@ export async function fetcher<T extends v.GenericSchema>({
     }
 
     if (!res.value.ok) {
-        const status = res.value.status;
-
-        switch (status) {
-            case notFound:
-                return createErr(returnNotFoundAPIUrl);
-            case forbidden:
-                return createErr(returnNoPermission);
-            case badRequest:
-                return createErr(returnBadRequest);
-            case internalServerError:
-                return createErr(returnInternalServerError);
-            default:
-                return createErr(returnUnknownError);
-        }
+        return createErr(resolveHttpError(res.value.status));
     }
 
     const resValue = await res.value.json();
@@ -80,7 +50,7 @@ export async function fetcher<T extends v.GenericSchema>({
     const judgeType = v.safeParse(scheme, resValue);
 
     if (!judgeType.success) {
-        return createErr(returnSchemeError);
+        return createErr(fetcherErrors.invalidSchema);
     }
 
     const okValue = judgeType.output;
