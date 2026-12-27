@@ -32,11 +32,6 @@ import homeStyle from "./home.css";
                         {{ ja.app.home.toPokemonDynamicFetch }}
                     </NuxtLink>
                 </li>
-                <li>
-                    <NuxtLink :class="homeStyle.navItemLink" to="/harry-potter">
-                        {{ ja.app.home.toCharacters }}
-                    </NuxtLink>
-                </li>
             </ul>
         </section>
     </main>

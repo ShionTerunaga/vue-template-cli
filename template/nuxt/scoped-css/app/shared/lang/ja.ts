@@ -6,7 +6,6 @@ export const ja = {
                 "キャッシュ戦略と動的データ取得をこのテンプレートですぐ試せます。",
             toPokemonForceCache: "サーバーで10分間キャッシュする",
             toPokemonNoStore: "リクエストごとにサーバーで取得する",
-            toCharacters: "人物一覧を useAsyncData で取得する",
             toPokemonDynamicFetch: "ブラウザで取得する"
         },
         pokemonForceCache: {

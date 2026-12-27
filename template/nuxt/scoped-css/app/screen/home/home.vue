@@ -23,11 +23,6 @@ import { ja } from "~/shared/lang/ja";
                         {{ ja.app.home.toPokemonDynamicFetch }}
                     </NuxtLink>
                 </li>
-                <li>
-                    <NuxtLink class="nav-item-link" to="/harry-potter">
-                        {{ ja.app.home.toCharacters }}
-                    </NuxtLink>
-                </li>
             </ul>
         </section>
     </main>
