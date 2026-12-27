@@ -1,30 +1,30 @@
 <script setup lang="ts">
-import { Card, Error } from "~/components/layout";
-import type { PokemonView } from "~/features/pokemon";
-import type { FetcherError } from "~/shared/error/fetcher";
-import { isNone, isSome, type Option } from "ts-utility-kit/option";
+import type { PokemonView } from "~~/shared/types/pokemon";
 import pokemonStyle from "./pokemon.css";
 
-const { title, pokemon, isLoading, error } = defineProps<{
+const { title, pokemon, status } = defineProps<{
     title: string;
-    pokemon: Option<Array<PokemonView>>;
-    isLoading: boolean;
-    error: Option<FetcherError>;
+    pokemon: PokemonView[];
+    status: "idle" | "pending" | "success" | "error";
 }>();
+defineEmits<{ retry: [] }>();
 </script>
 
 <template>
     <main>
+        <NuxtLink to="/">ホームへ戻る</NuxtLink>
         <h1 :class="pokemonStyle.title">{{ title }}</h1>
-        <p v-if="isLoading">読み込み中...</p>
-        <Error v-else-if="isSome(error)" :error-message="error.value.message" />
-        <Error
-            v-else-if="isNone(pokemon)"
-            error-message="ポケモンが見つかりません。"
-        />
+        <p v-if="status === 'idle' || status === 'pending'" role="status">
+            読み込み中...
+        </p>
+        <div v-else-if="status === 'error'" role="alert">
+            データを取得できませんでした。
+            <button type="button" @click="$emit('retry')">再試行</button>
+        </div>
+        <p v-else-if="!pokemon.length">ポケモンが見つかりません。</p>
         <div v-else :class="pokemonStyle.grid">
-            <Card
-                v-for="item in pokemon.value"
+            <LayoutCard
+                v-for="item in pokemon"
                 :key="item.id"
                 :title="item.name"
                 :src="item.image"

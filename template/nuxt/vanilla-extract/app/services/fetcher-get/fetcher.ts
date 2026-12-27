@@ -45,9 +45,16 @@ export async function fetcher<T extends v.GenericSchema>({
         return createErr(resolveHttpError(res.value.status));
     }
 
-    const resValue = await res.value.json();
+    const body = await checkPromiseReturn({
+        fn: async () => ({ data: (await res.value.json()) as unknown }),
+        err: () => createErr(fetcherErrors.parseFailed)
+    });
 
-    const judgeType = v.safeParse(scheme, resValue);
+    if (isErr(body)) {
+        return body;
+    }
+
+    const judgeType = v.safeParse(scheme, body.value.data);
 
     if (!judgeType.success) {
         return createErr(fetcherErrors.invalidSchema);

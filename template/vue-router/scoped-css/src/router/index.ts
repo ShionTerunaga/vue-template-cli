@@ -1,7 +1,4 @@
 import { createRouter, createWebHistory } from "vue-router";
-import HomeView from "../views/home/HomeView.vue";
-import HarryPotterView from "../views/harry-potter-character/harry-potter-characters.vue";
-import PokemonView from "../views/pokemon/pokemon.vue";
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
@@ -9,17 +6,23 @@ const router = createRouter({
         {
             path: "/",
             name: "home",
-            component: HomeView
+            component: () => import("../views/home/HomeView.vue")
         },
         {
             path: "/pokemon",
             name: "pokemon",
-            component: PokemonView
+            component: () => import("../views/pokemon/pokemon.vue")
         },
         {
             path: "/harry-potter",
             name: "harry-potter",
-            component: HarryPotterView
+            component: () =>
+                import("../views/harry-potter-character/harry-potter-characters.vue")
+        },
+        {
+            path: "/:pathMatch(.*)*",
+            name: "not-found",
+            component: () => import("../views/NotFoundView.vue")
         }
     ]
 });

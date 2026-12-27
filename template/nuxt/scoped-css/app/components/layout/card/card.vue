@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CSSProperties } from "vue";
+import { computed, type CSSProperties } from "vue";
 
 const { title, src, alt, boxHeight, srcWidth, srcHeight } = defineProps<{
     title: string;
@@ -10,16 +10,17 @@ const { title, src, alt, boxHeight, srcWidth, srcHeight } = defineProps<{
     srcHeight: number;
 }>();
 
-const boxStyle: CSSProperties = {
+const boxStyle = computed<CSSProperties>(() => ({
     height: `${boxHeight}px`,
     width: `${srcWidth}px`
-};
+}));
 </script>
 
 <template>
     <div class="card-container" :style="boxStyle">
         <NuxtImg
             class="image"
+            loading="lazy"
             :src="src"
             :alt="alt"
             :width="srcWidth"

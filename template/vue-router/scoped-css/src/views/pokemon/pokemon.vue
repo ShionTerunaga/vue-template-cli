@@ -3,15 +3,21 @@ import Card from "@/components/layout/card/card.vue";
 import { useGetPokemon } from "@/features/pokemon";
 import { isNone, isSome } from "ts-utility-kit/option";
 
-const { pokemon, isLoading, error } = useGetPokemon();
+const { pokemon, isLoading, error, refresh } = useGetPokemon();
 </script>
 
 <template>
     <main>
+        <RouterLink to="/">ホームへ戻る</RouterLink>
         <h1>Pokémon</h1>
-        <p v-if="isLoading">読み込み中...</p>
-        <p v-else-if="isSome(error)">エラー: {{ error.value.message }}</p>
-        <p v-else-if="isNone(pokemon)">ポケモンが見つかりません。</p>
+        <p v-if="isLoading" role="status">読み込み中...</p>
+        <div v-else-if="isSome(error)" role="alert">
+            {{ error.value.message }}
+            <button type="button" @click="refresh">再試行</button>
+        </div>
+        <p v-else-if="isNone(pokemon) || !pokemon.value.length">
+            データがありません。
+        </p>
         <div v-else class="grid-box">
             <Card
                 v-for="item in pokemon.value"

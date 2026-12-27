@@ -1,7 +1,17 @@
 <script setup lang="ts">
-import PokemonNoStore from "~/screen/pokemon-no-store/pokemon-no-store.vue";
+import PokemonList from "~/screen/pokemon/pokemon-list.vue";
+import { ja } from "~/shared/lang/ja";
+
+const title = ja.app.pokemonNoStore.title;
+useHead({ title });
+const { data, status, refresh } = await usePokemon("fresh");
 </script>
 
 <template>
-    <PokemonNoStore />
+    <PokemonList
+        :title="title"
+        :pokemon="data"
+        :status="status"
+        @retry="refresh()"
+    />
 </template>

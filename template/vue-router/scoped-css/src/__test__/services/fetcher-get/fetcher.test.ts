@@ -1,3 +1,4 @@
+import { fetcherErrors } from "@/shared/error/catalog";
 import { fetcher } from "@/services/fetcher-get";
 import { createNone, createSome, isSome } from "ts-utility-kit/option";
 import { isErr, isOk } from "ts-utility-kit/result";
@@ -57,6 +58,26 @@ describe("fetcher", () => {
         assert(isErr(result));
 
         expect(result.err.type).toBe("fetcherError");
+    });
+
+    it("converts a rejected fetch into an Err", async () => {
+        mockFetch.mockRejectedValueOnce(new Error("offline"));
+        const result = await fetcher({
+            url: createSome("https://example.com"),
+            scheme: v.object({})
+        });
+        assert(isErr(result));
+        expect(result.err).toEqual(fetcherErrors.fetchFailed);
+    });
+
+    it("returns a parse error for malformed JSON", async () => {
+        mockFetch.mockResolvedValue(new Response("invalid JSON"));
+        const result = await fetcher({
+            url: createSome("https://example.com"),
+            scheme: v.object({})
+        });
+        assert(isErr(result));
+        expect(result.err).toEqual(fetcherErrors.parseFailed);
     });
 
     it("returns ok when everything is fine", async () => {

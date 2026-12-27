@@ -8,12 +8,12 @@ import type { FetcherError } from "@/shared/error/fetcher";
 import type { Option } from "ts-utility-kit/option";
 
 export async function getCharacter(
-    cache?: RequestCache
+    signal?: AbortSignal
 ): Promise<Result<Option<Array<APIView>>, FetcherError>> {
     return await hasParseFetcher({
-        url: appConfig.apiKey,
+        signal,
+        url: appConfig.charactersApiUrl,
         scheme: APIScheme,
-        cache,
         parse: parseApi
     });
 }
