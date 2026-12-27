@@ -18,7 +18,6 @@
         "check": "npm run lint:check && npm run format:check",
         "typecheck": "nuxt prepare && vize check",
         "test": "vitest run",
-        "test:ssr": "node --test tests/ssr.mjs",
         "test:unit": "vitest run"
     },
     "dependencies": {

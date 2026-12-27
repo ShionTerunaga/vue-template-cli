@@ -60,6 +60,16 @@ describe("fetcher", () => {
         expect(result.err.type).toBe("fetcherError");
     });
 
+    it("converts a rejected fetch into an Err", async () => {
+        mockFetch.mockRejectedValueOnce(new Error("offline"));
+        const result = await fetcher({
+            url: createSome("https://example.com"),
+            scheme: v.object({})
+        });
+        assert(isErr(result));
+        expect(result.err).toEqual(fetcherErrors.fetchFailed);
+    });
+
     it("returns a parse error for malformed JSON", async () => {
         mockFetch.mockResolvedValue(new Response("invalid JSON"));
         const result = await fetcher({

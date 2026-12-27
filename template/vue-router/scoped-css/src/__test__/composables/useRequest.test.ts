@@ -20,6 +20,7 @@ it("retries failed requests and cancels pending work on unmount", async () => {
     });
     await flushPromises();
     expect(request.error.value).toEqual(createSome(fetcherErrors.fetchFailed));
+    expect(request.isLoading.value).toBe(false);
     await request.refresh();
     expect(request.data.value).toEqual(createSome("ok"));
     expect(request.error.value).toEqual(createNone());

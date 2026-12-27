@@ -1,3 +1,4 @@
+import { checkPromiseReturn, createErr, isErr } from "ts-utility-kit/result";
 import type { PokemonView } from "../../shared/types/pokemon";
 import * as v from "valibot";
 
@@ -36,13 +37,19 @@ export function parsePokemon(input: unknown): PokemonView[] {
 }
 
 export async function loadPokemon(url: string) {
-    const data = await $fetch<unknown>(url, { timeout: 8000, retry: 0 }).catch(
-        () => {
-            throw createError({
-                statusCode: 502,
-                statusMessage: "Pokemon API unavailable"
-            });
-        }
-    );
-    return parsePokemon(data);
+    const response = await checkPromiseReturn({
+        fn: async () => ({
+            data: await $fetch<unknown>(url, { timeout: 8000, retry: 0 })
+        }),
+        err: () =>
+            createErr(
+                createError({
+                    statusCode: 502,
+                    statusMessage: "Pokemon API unavailable"
+                })
+            )
+    });
+
+    if (isErr(response)) throw response.err;
+    return parsePokemon(response.value.data);
 }
