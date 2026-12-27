@@ -1,5 +1,21 @@
 # create-vue-template
 
+## 0.3.0
+
+### Minor Changes
+
+- [#20](https://github.com/ShionTerunaga/vue-template-cli/pull/20)
+  [`595b92a`](https://github.com/ShionTerunaga/vue-template-cli/commit/595b92a6d4bf7c65f0f925e0c5b44ba5f3ae8363)
+  Thanks [@ShionTerunaga](https://github.com/ShionTerunaga)! - Add Nuxt SSR
+  caching and cancellable requests in Vue Router.
+
+### Patch Changes
+
+- [#17](https://github.com/ShionTerunaga/vue-template-cli/pull/17)
+  [`07f557c`](https://github.com/ShionTerunaga/vue-template-cli/commit/07f557c1f4c8eba72e322ff65b5f8d9b2f2b1256)
+  Thanks [@ShionTerunaga](https://github.com/ShionTerunaga)! - Upgrade packages
+  and add vize
+
 ## 0.2.2
 
 ### Patch Changes
