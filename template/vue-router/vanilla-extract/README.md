@@ -25,6 +25,12 @@ Run `pnpm typecheck` to check TypeScript and Vue components with Vize.
 
 See [Vite Configuration Reference](https://vite.dev/config/).
 
+## Data fetching
+
+Set `VITE_POKEMON_API_URL` and `VITE_CHARACTERS_API_URL` in `.env` before
+starting Vite. Only use public URLs here. The feature composables use
+`useRequest` to cancel superseded requests and abort on unmount.
+
 ## Project Setup
 
 ```sh

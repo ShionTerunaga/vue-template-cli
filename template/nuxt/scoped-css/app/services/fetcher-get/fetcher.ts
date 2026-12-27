@@ -45,7 +45,12 @@ export async function fetcher<T extends v.GenericSchema>({
         return createErr(resolveHttpError(res.value.status));
     }
 
-    const resValue = await res.value.json();
+    let resValue: unknown;
+    try {
+        resValue = await res.value.json();
+    } catch {
+        return createErr(fetcherErrors.parseFailed);
+    }
 
     const judgeType = v.safeParse(scheme, resValue);
 

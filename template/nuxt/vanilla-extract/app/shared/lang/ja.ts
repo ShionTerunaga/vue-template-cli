@@ -1,21 +1,22 @@
 export const ja = {
     app: {
         home: {
-            title: "テンプレートの種類について",
+            title: "Nuxt のデータ取得サンプル",
             description:
                 "キャッシュ戦略と動的データ取得をこのテンプレートですぐ試せます。",
-            toPokemonForceCache: "PokeAPI の force-cache 取得例へ",
-            toPokemonNoStore: "PokeAPI の no-store 取得例へ",
-            toPokemonDynamicFetch: "PokeAPI の動的データ取得例へ"
+            toPokemonForceCache: "サーバーで10分間キャッシュする",
+            toPokemonNoStore: "リクエストごとにサーバーで取得する",
+            toCharacters: "人物一覧を useAsyncData で取得する",
+            toPokemonDynamicFetch: "ブラウザで取得する"
         },
         pokemonForceCache: {
-            title: "PokeAPI の force-cache によるデータ取得"
+            title: "PokeAPI — サーバーキャッシュ（10分）"
         },
         pokemonNoStore: {
-            title: "PokeAPI の no-store によるデータ取得"
+            title: "PokeAPI — リクエストごとの SSR"
         },
         pokemonDynamicFetch: {
-            title: "PokeAPI による動的なデータ取得"
+            title: "PokeAPI — クライアント側で取得"
         }
     }
 };

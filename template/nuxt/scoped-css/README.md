@@ -4,6 +4,18 @@ Look at the
 [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to
 learn more.
 
+## Data fetching
+
+- `/pokemon` loads data in the browser through `useFetch` with `server: false`.
+- `/pokemon-no-store` fetches fresh data during SSR.
+- `/pokemon-force-cache` shares validated data for 600 seconds in Nitro.
+- `/harry-potter` wraps a custom service in `useAsyncData`.
+
+Override the upstream URL with `NUXT_POKEMON_API_URL` on the server. The
+character endpoint uses `NUXT_PUBLIC_CHARACTERS_API_URL` and must be public. Set
+these variables in the deployment environment when starting the built app. Run
+`npm run build` followed by `npm run test:ssr` to test with local fixtures.
+
 ## Setup
 
 Make sure to install dependencies:

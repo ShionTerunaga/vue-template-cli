@@ -44,7 +44,9 @@ describe("getCharacter", () => {
     });
 
     it("APIのURLを設定していない場合", async () => {
-        vi.spyOn(appConfig, "apiKey", "get").mockReturnValue(createNone());
+        vi.spyOn(appConfig, "charactersApiUrl", "get").mockReturnValue(
+            createNone()
+        );
 
         const result = await getCharacter();
 
@@ -54,7 +56,7 @@ describe("getCharacter", () => {
     });
 
     it("レスポンスがerrorの場合", async () => {
-        vi.spyOn(appConfig, "apiKey", "get").mockReturnValue(
+        vi.spyOn(appConfig, "charactersApiUrl", "get").mockReturnValue(
             createSome("https://mock-api.com/characters")
         );
 
@@ -74,7 +76,7 @@ describe("getCharacter", () => {
     });
 
     it("レスポンスがerrorでstatusコードが設定していないものが来た場合", async () => {
-        vi.spyOn(appConfig, "apiKey", "get").mockReturnValue(
+        vi.spyOn(appConfig, "charactersApiUrl", "get").mockReturnValue(
             createSome("https://mock-api.com/characters")
         );
 
@@ -94,7 +96,7 @@ describe("getCharacter", () => {
     });
 
     it("スキームが合わない場合", async () => {
-        vi.spyOn(appConfig, "apiKey", "get").mockReturnValue(
+        vi.spyOn(appConfig, "charactersApiUrl", "get").mockReturnValue(
             createSome("https://mock-api.com/characters")
         );
 
@@ -111,7 +113,7 @@ describe("getCharacter", () => {
     });
 
     it("should return parsed characters when valid data is provided", async () => {
-        vi.spyOn(appConfig, "apiKey", "get").mockReturnValue(
+        vi.spyOn(appConfig, "charactersApiUrl", "get").mockReturnValue(
             createSome("https://mock-api.com/characters")
         );
 

@@ -1,6 +1,5 @@
 <template>
-    <NuxtLayout>
-        <NuxtRouteAnnouncer />
-        <NuxtPage />
-    </NuxtLayout>
+    <NuxtRouteAnnouncer />
+    <NuxtLoadingIndicator />
+    <NuxtPage />
 </template>

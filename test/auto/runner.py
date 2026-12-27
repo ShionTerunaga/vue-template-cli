@@ -91,6 +91,10 @@ def run_actions(actions, cmd_noninteractive, workdir):
             subprocess.run(NPM_LOCAL + ["install"], cwd=project_dir, check=True)
             subprocess.run(NPM_LOCAL + ["test"], cwd=project_dir, check=True)
             subprocess.run(NPM_LOCAL + ["run", "build"], cwd=project_dir, check=True)
+            if action["project_name"].startswith("nuxt-"):
+                subprocess.run(
+                    NPM_LOCAL + ["run", "test:ssr"], cwd=project_dir, check=True
+                )
             print(f"[PTY SAMPLE] Building Storybook in {project_dir}", flush=True)
             subprocess.run(
                 NPM_LOCAL + ["run", "build-storybook"], cwd=project_dir, check=True

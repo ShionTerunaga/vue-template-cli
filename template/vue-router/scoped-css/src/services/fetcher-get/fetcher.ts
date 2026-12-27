@@ -17,21 +17,23 @@ import { resolveHttpError, type FetcherError } from "@/shared/error/fetcher";
 
 export async function fetcher<T extends v.GenericSchema>({
     url,
+    signal,
     scheme,
     cache
 }: {
     url: Option<string>;
     scheme: T;
     cache?: RequestCache;
+    signal?: AbortSignal;
 }): Promise<Result<Option<v.InferOutput<T>>, FetcherError>> {
     if (isNone(url)) {
         return createErr(fetcherErrors.missingUrl);
     }
 
     const res = await checkPromiseReturn({
-        fn: () => fetch(url.value, { cache }),
+        fn: () => fetch(url.value, { cache, signal }),
         err: (e) => {
-            console.error(e);
+            if (!signal?.aborted) console.error(e);
 
             return createErr(fetcherErrors.fetchFailed);
         }
@@ -45,7 +47,12 @@ export async function fetcher<T extends v.GenericSchema>({
         return createErr(resolveHttpError(res.value.status));
     }
 
-    const resValue = await res.value.json();
+    let resValue: unknown;
+    try {
+        resValue = await res.value.json();
+    } catch {
+        return createErr(fetcherErrors.parseFailed);
+    }
 
     const judgeType = v.safeParse(scheme, resValue);
 
